@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Connect - AI Quiz Generator</title>
+    <link rel="stylesheet" href="aistyles.css">
+    <div class="bg"></div>
+    <div class="star-field">
+        <div class="layer"></div>
+        <div class="layer"></div>
+        <div class="layer"></div>
+    </div>
+    <link rel="stylesheet" href="bg.css">
+    <link rel="stylesheet" href="fontstyles.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1 class="title">AI Quiz Generator</h1>
+        </header>
+
+        <div class="controls">
+            <label for="numQuestions"><strong>Number of Questions:</strong></label>
+            <input type="number" id="numQuestions" min="1" max="10" value="5">
+        </div>
+
+        <div id="syllabus" class="syllabus"></div>
+        <div id="quiz-container" class="quiz-container"></div>
+    </div>
+    <script src="aiscript.js"></script>
+</body>
+</html>

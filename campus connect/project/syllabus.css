@@ -1,0 +1,196 @@
+/* syllabus.css - Updated to match dashboard.css colors and style */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #1a1a1a; /* Dark background from dashboard */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 40px 20px; /* Match main padding */
+    color: #e0e0e0; /* Light text from dashboard */
+}
+
+.container {
+    max-width: 700px; /* Match intro container width */
+    width: 100%;
+    background: rgba(0, 212, 255, 0.15); /* Match intro container background */
+    padding: 25px;
+    border-radius: 12px; /* Match intro container border-radius */
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3); /* Match intro container box-shadow */
+    backdrop-filter: blur(8px); /* Frosted glass effect like dashboard */
+}
+
+h1 {
+    font-size: 32px;
+    color: #ffffff; /* White text like dashboard headings */
+    text-align: center;
+    margin-bottom: 30px;
+    text-shadow: 0 2px 5px rgba(0, 0, 0, 0.6); /* Match dashboard text shadow */
+}
+
+.syllabus {
+    display: flex;
+    flex-direction: column;
+    gap: 15px; /* Reduced gap */
+}
+
+.course {
+    border: 2px solid #00d4ff; /* Cyan border like dashboard elements */
+    border-radius: 8px; /* Consistent border-radius */
+    overflow: hidden;
+    transition: box-shadow 0.3s;
+    background-color: rgba(255, 255, 255, 0.05); /* Slightly transparent white for depth */
+}
+
+.course:hover {
+    box-shadow: 0 4px 15px rgba(0, 212, 255, 0.4); /* Cyan hover shadow */
+}
+
+.course-title {
+    font-size: 20px;
+    color: #ffffff; /* White text */
+    background: linear-gradient(135deg, rgba(0, 212, 255, 0.4), rgba(0, 150, 255, 0.4)); /* Cyan gradient like dashboard buttons */
+    padding: 12px 15px;
+    cursor: pointer;
+    margin: 0;
+    position: relative;
+    transition: background 0.3s;
+    font-weight: bold;
+    border-bottom: 2px solid #0096ff; /* Darker cyan border */
+}
+
+.course-title:hover {
+    background: linear-gradient(135deg, #00d4ff, #0096ff); /* Brighter cyan hover */
+}
+
+.course-title::after {
+    content: '▼';
+    position: absolute;
+    right: 15px;
+    transition: transform 0.3s;
+    font-size: 1rem;
+    color: #ffffff; /* White arrow */
+}
+
+.course-title.active::after {
+    transform: rotate(180deg);
+}
+
+.course-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease-out, padding 0.3s ease-out;
+    background-color: rgba(0, 150, 255, 0.05); /* Light cyan content background */
+    padding: 0; /* No padding when collapsed */
+}
+
+.course-content.active {
+    max-height: 1000px; /* Adjust based on content */
+    padding: 15px; /* Padding only when active */
+}
+
+.unit {
+    margin-bottom: 10px;
+    border-bottom: 1px solid #00d4ff; /* Cyan separator */
+    padding-bottom: 10px;
+}
+
+.unit:last-child {
+    border-bottom: none;
+}
+
+.unit-title {
+    font-size: 16px;
+    color: #00d4ff; /* Cyan color for unit titles */
+    cursor: pointer;
+    padding: 8px 0;
+    position: relative;
+    font-weight: bold;
+}
+
+.unit-title::before {
+    content: '▶';
+    margin-right: 8px;
+    color: #00d4ff; /* Cyan arrow */
+    transition: transform 0.3s;
+    font-size: 0.9rem;
+}
+
+.unit-title.active::before {
+    transform: rotate(90deg);
+}
+
+.unit-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease-out, padding 0.3s ease-out;
+    font-size: 14px;
+    color: #e0e0e0; /* Light text */
+    line-height: 1.6;
+    padding: 0; /* No padding when collapsed */
+}
+
+.unit-content.active {
+    max-height: 500px; /* Adjust based on content */
+    padding: 10px 0 10px 20px; /* Padding only when active */
+}
+
+.unit-content p {
+    margin-bottom: 8px;
+}
+
+.unit-content strong {
+    color: #ffffff; /* Highlighted text */
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .container {
+        padding: 20px;
+    }
+
+    h1 {
+        font-size: 28px;
+    }
+
+    .course-title {
+        font-size: 18px;
+    }
+
+    .unit-title {
+        font-size: 14px;
+    }
+
+    .unit-content {
+        font-size: 12px;
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 15px;
+    }
+
+    h1 {
+        font-size: 24px;
+    }
+
+    .course-title {
+        font-size: 16px;
+        padding: 10px 12px;
+    }
+
+    .unit-title {
+        font-size: 13px;
+    }
+
+    .unit-content {
+        font-size: 11px;
+        padding-left: 15px;
+    }
+}

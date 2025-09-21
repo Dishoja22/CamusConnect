@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Connect - Productivity</title>
+    <link rel="stylesheet" href="tasks.css">
+    <link rel="stylesheet" href="bg.css">
+    <link rel="stylesheet" href="fontstyles.css">
+</head>
+<body>
+    <div class="bg"></div>
+    <div class="star-field">
+        <div class="layer"></div>
+        <div class="layer"></div>
+        <div class="layer"></div>
+    </div>
+    <div class="container">
+        <!-- Task Manager Section -->
+        <div class="task-manager">
+            <h1>Task Manager</h1>
+            <div class="task-input">
+                <input type="text" id="taskInput" placeholder="Enter a new task">
+                <button onclick="addTask()">Add Task</button>
+            </div>
+            <ul id="taskList"></ul>
+        </div>
+
+        <!-- Pomodoro Timer Section -->
+        <div class="pomodoro">
+            <h1>Pomodoro Timer</h1>
+            <div class="timer-display" id="timer">25:00</div>
+            <div class="timer-controls">
+                <button onclick="startTimer()">Start</button>
+                <button onclick="pauseTimer()">Pause</button>
+                <button onclick="resetTimer()">Reset</button>
+            </div>
+            <div class="session-info">
+                <p>Session: <span id="sessionType">Work</span></p>
+                <p>Cycles: <span id="cycleCount">0</span></p>
+            </div>
+        </div>
+    </div>
+    <script src="taskscript.js"></script>
+</body>
+</html>
